@@ -8,7 +8,7 @@ SHELL := $(shell which bash)
 DOCKER := $(shell command -v docker)
 COMPOSE := $(shell command -v docker) compose
 
-COMPOSE_ENV := $(COMPOSE) -f build/docker-compose.yml
+COMPOSE_ENV := $(COMPOSE) -f docker/docker-compose.yml
 COMPOSE_CMD := $(COMPOSE_ENV) run --rm $(SERVICE_NAME)
 
 export GID := $(shell id -g)
@@ -26,7 +26,7 @@ endif
 
 build: deps
 	@scripts/timestamp_assets.sh
-	$(COMPOSE) -f build/docker-compose.yml build
+	$(COMPOSE) -f docker/docker-compose.yml build
 
 stop:
 	$(COMPOSE_ENV) stop

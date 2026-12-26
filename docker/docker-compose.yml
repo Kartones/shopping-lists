@@ -5,7 +5,7 @@ services:
         uid: ${UID}
         gid: ${GID}
       context: ..
-      dockerfile: build/Dockerfile
+      dockerfile: docker/Dockerfile
     image: shopping-lists
     volumes:
       - ..:/code
